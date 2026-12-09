@@ -1,6 +1,6 @@
 <!--
 UNEP‑CCC Certificate Verification
-Version: 2.0 (Locked records)
+Version: 2.1 (Locked records; partner logo and event description on the printed certificate)
 Author: Aristeidis Tsakiris
 Contact: aristeidis.tsakiris@un.org
 -->
@@ -822,6 +822,23 @@ function printCertificate(r, verifiedOn) {
   const pTypeLower = pTypeRaw.toLowerCase();
   const idText    = esc(r.certificateId);
 
+  // Optional since v2.1, present only on certificates that have them.
+  // The logo file is assets/partners/<name in lowercase, spaces as dashes>.png,
+  // e.g. "Global ESCO Network" -> assets/partners/global-esco-network.png
+  const pDesc     = (r.eventDescription || "").trim();
+  const pPartner  = (r.partnerLogo || "").trim();
+  const partnerFile = pPartner.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const hasExtras = Boolean(pDesc || partnerFile);
+
+  // Same wording as the AttendanceClause field of the Word template
+  const clauses = {
+    "Webinar":         "who were online for at least 75% of the webinar duration.",
+    "Workshop":        "who participated in this workshop.",
+    "Training course": "who completed this training course.",
+    "Conference":      "who attended this conference."
+  };
+  const pClause = clauses[pTypeRaw] || "who participated in this activity.";
+
   const win = window.open("", "_blank");
   win.document.write(`<!DOCTYPE html>
 <html lang="en">
@@ -926,6 +943,31 @@ function printCertificate(r, verifiedOn) {
       margin-bottom: 36px;
     }
 
+    .cert-partner-logo {
+      height: 48px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .cert-description {
+      font-size: 11px;
+      color: #404040;
+      max-width: 600px;
+      line-height: 1.45;
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    /* A certificate with a partner logo or description: tighter spacing so it stays on one page */
+    .has-extras .cert-title     { margin-bottom: 20px; }
+    .has-extras .cert-name      { margin-bottom: 20px; }
+    .has-extras .cert-date      { margin-bottom: 14px; }
+    .has-extras .cert-rule      { margin-bottom: 18px; }
+    .has-extras .cert-attendance-note { margin-bottom: 26px; }
+    .has-extras .cert-meta      { margin-bottom: 20px; }
+
     .cert-rule {
       width: 80px;
       border: none;
@@ -1022,9 +1064,16 @@ function printCertificate(r, verifiedOn) {
       color: #888;
       padding: 6px 0 4px;
     }
+
+    .cert-footer-contact {
+      text-align: center;
+      font-size: 10px;
+      color: #888;
+      padding-top: 6px;
+    }
   </style>
 </head>
-<body>
+<body class="${hasExtras ? "has-extras" : ""}">
 
   <div class="cert-header">
     <img class="cert-logo"
@@ -1050,26 +1099,33 @@ function printCertificate(r, verifiedOn) {
 
     <p class="cert-date">${esc(pDate)}</p>
 
+    ${partnerFile ? `<img class="cert-partner-logo"
+         src="https://unepccc.github.io/cert-verify/assets/partners/${partnerFile}.png"
+         alt="${esc(pPartner)}"
+         onerror="this.style.display='none'" />` : ""}
+
+    ${pDesc ? `<p class="cert-description">${esc(pDesc)}</p>` : ""}
+
     <hr class="cert-rule"/>
 
-    ${pTypeRaw === "Webinar" ? `<p class="cert-attendance-note">
+    <p class="cert-attendance-note">
       The <strong>Certificate of Attendance</strong> is distributed to attendees
-      who were online for at least 75% of the webinar duration.
-    </p>` : `<p class="cert-attendance-note">
-      The <strong>Certificate of Attendance</strong> is distributed to attendees
-      who participated in this ${esc(pTypeLower)}.
-    </p>`}
+      ${esc(pClause)}
+    </p>
 
     <div class="cert-meta">
       <p class="cert-meta-line">Certificate ID: <span>${idText}</span></p>
       <p class="cert-meta-line">Verification link: <span>${esc(verifyUrl)}</span></p>
       <p class="cert-meta-line cert-verified">Verified on: <span>${esc(verifiedOn)}</span></p>
-      <p class="cert-scan-label">Scan the QR code for certificate verification</p>
+      <p class="cert-scan-label">Scan the QR code for certificate verification information</p>
       <div class="cert-qr" role="img" aria-label="QR code for certificate verification">${qrSvg}</div>
     </div>
 
   </div>
 
+  <p class="cert-footer-contact">
+    For any inquiries regarding your certificate, please reach out to aristeidis.tsakiris@un.org
+  </p>
   <p class="cert-footer-address">
     UNEP Copenhagen Climate Centre &nbsp;│&nbsp; Marmorvej 51 &nbsp;│&nbsp; 2100 Copenhagen Ø &nbsp;│&nbsp; Denmark
   </p>
