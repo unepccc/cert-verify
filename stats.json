@@ -1,18 +1,35 @@
 {
-  "generatedAt": "25 November 2026, 12:55 (UTC)",
-  "totalCertificates": 110,
-  "totalValid": 109,
+  "generatedAt": "9 December 2026, 09:30 (UTC)",
+  "totalCertificates": 112,
+  "totalValid": 111,
   "totalRevoked": 1,
-  "totalActivities": 4,
+  "totalActivities": 6,
   "byYear": {
-    "2026": 110
+    "2026": 112
   },
   "byType": {
+    "Conference": 1,
     "Training course": 14,
-    "Webinar": 68,
+    "Webinar": 69,
     "Workshop": 28
   },
   "activities": [
+    {
+      "title": "International ESCO Symposium",
+      "type": "Conference",
+      "activityDate": "29th May 2024, Paris",
+      "total": 1,
+      "valid": 1,
+      "revoked": 0
+    },
+    {
+      "title": "Template check",
+      "type": "Webinar",
+      "activityDate": "4th December 2026",
+      "total": 1,
+      "valid": 1,
+      "revoked": 0
+    },
     {
       "title": "Research Mentorship Program of the Supporting Preparedness for Article 6 Cooperation (SPAR6C) Program",
       "type": "Training course",
