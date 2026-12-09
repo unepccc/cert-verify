@@ -1,25 +1,33 @@
 {
-  "generatedAt": "9 December 2026, 09:30 (UTC)",
-  "totalCertificates": 112,
-  "totalValid": 111,
+  "generatedAt": "9 December 2026, 10:59 (UTC)",
+  "totalCertificates": 115,
+  "totalValid": 114,
   "totalRevoked": 1,
-  "totalActivities": 6,
+  "totalActivities": 7,
   "byYear": {
-    "2026": 112
+    "2026": 115
   },
   "byType": {
-    "Conference": 1,
+    "Conference": 4,
     "Training course": 14,
     "Webinar": 69,
     "Workshop": 28
   },
   "activities": [
     {
+      "title": "Energy Performance Contracting for Hotels, Resorts & Malls",
+      "type": "Conference",
+      "activityDate": "23rd January 2026, Mauritius",
+      "total": 1,
+      "valid": 1,
+      "revoked": 0
+    },
+    {
       "title": "International ESCO Symposium",
       "type": "Conference",
       "activityDate": "29th May 2024, Paris",
-      "total": 1,
-      "valid": 1,
+      "total": 3,
+      "valid": 3,
       "revoked": 0
     },
     {
